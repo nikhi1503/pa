@@ -1,0 +1,175 @@
+# Trading System Configuration
+
+# General Settings
+general:
+  environment: development
+  paper_trading: true
+  log_level: INFO
+  timezone: UTC
+
+# Trading Parameters
+trading:
+  max_position_size: 0.1  # 10% of portfolio
+  max_daily_loss: 0.05    # 5% daily loss limit
+  max_open_positions: 5
+  trading_pairs:
+    - BTC/USDT
+    - ETH/USDT
+    - ADA/USDT
+    - DOT/USDT
+    - LINK/USDT
+  
+  risk_management:
+    stop_loss_pct: 0.02      # 2% stop loss
+    take_profit_pct: 0.04    # 4% take profit
+    trailing_stop: true
+    trailing_stop_pct: 0.01  # 1% trailing stop
+    
+  order_types:
+    - market
+    - limit
+    - stop_loss
+    - take_profit
+
+# Exchange Configuration
+exchanges:
+  binance:
+    name: binance
+    testnet: true
+    rate_limit: 1200  # requests per minute
+    
+  coinbase:
+    name: coinbase
+    sandbox: true
+    rate_limit: 600
+
+# Model Configuration
+models:
+  lstm:
+    enabled: true
+    sequence_length: 60
+    layers: [50, 50, 1]
+    dropout: 0.2
+    epochs: 100
+    batch_size: 32
+    
+  random_forest:
+    enabled: true
+    n_estimators: 100
+    max_depth: 20
+    min_samples_split: 5
+    
+  xgboost:
+    enabled: true
+    n_estimators: 100
+    max_depth: 6
+    learning_rate: 0.1
+    
+  lightgbm:
+    enabled: true
+    n_estimators: 100
+    max_depth: -1
+    learning_rate: 0.1
+    
+  svr:
+    enabled: true
+    kernel: rbf
+    C: 1.0
+    gamma: scale
+
+# Ensemble Configuration
+ensemble:
+  meta_model: xgboost
+  cross_validation_folds: 5
+  ensemble_weights: auto  # or manual weights
+  prediction_threshold: 0.6
+  
+# Data Configuration
+data:
+  timeframes:
+    - 1m
+    - 5m
+    - 15m
+    - 1h
+    - 4h
+    - 1d
+  
+  features:
+    price: [open, high, low, close, volume]
+    technical:
+      - sma_10
+      - sma_20
+      - sma_50
+      - ema_12
+      - ema_26
+      - rsi_14
+      - macd
+      - bollinger_bands
+      - stoch_oscillator
+      - williams_r
+    
+  preprocessing:
+    normalization: minmax
+    feature_selection: true
+    outlier_removal: true
+    
+# Backtesting Configuration
+backtesting:
+  start_date: 2023-01-01
+  end_date: 2024-12-31
+  initial_capital: 10000
+  commission: 0.001  # 0.1%
+  slippage: 0.0005   # 0.05%
+  
+# Dashboard Configuration
+dashboard:
+  port: 8501
+  refresh_interval: 1  # seconds
+  charts:
+    - price_chart
+    - portfolio_chart
+    - predictions_chart
+    - risk_metrics
+    
+# API Configuration
+api:
+  port: 8000
+  cors_origins:
+    - http://localhost:3000
+    - http://localhost:8501
+  rate_limiting:
+    enabled: true
+    requests_per_minute: 100
+
+# Notifications
+notifications:
+  telegram:
+    enabled: false
+    alerts:
+      - trade_executed
+      - risk_limit_hit
+      - model_retrained
+      - system_error
+      
+  email:
+    enabled: false
+    smtp_server: smtp.gmail.com
+    smtp_port: 587
+    
+# Monitoring
+monitoring:
+  metrics_enabled: true
+  prometheus_port: 9090
+  health_check_interval: 30  # seconds
+  
+# Database
+database:
+  type: postgresql
+  pool_size: 10
+  max_overflow: 20
+  
+  tables:
+    price_data: crypto_prices
+    predictions: model_predictions
+    trades: executed_trades
+    portfolio: portfolio_history
